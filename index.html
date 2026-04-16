@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Write a letter to myself</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      width: 360px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .result {
+      font-size: 26px;
+      font-weight: bold;
+      margin: 20px 0;
+      min-height: 36px;
+      letter-spacing: 1px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .generate {
+      background-color: #ffcc00;
+    }
+
+    .reset {
+      background-color: #ff6666;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Write a letter to myself</h1>
+
+    <div class="result" id="result">
+      If I were ___ years old...
+    </div>
+
+    <div class="buttons">
+      <button class="generate" onclick="rollAge()">Choose Random Age</button>
+      <button class="reset" onclick="resetText()">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    const result = document.getElementById("result");
+    let rollingInterval;
+
+    function rollAge() {
+      const minAge = 1;
+      const maxAge = 100;
+      const finalAge =
+        Math.floor(Math.random() * (maxAge - minAge + 1)) + minAge;
+
+      let currentAge = 0;
+      let rolls = 0;
+      const maxRolls = 20; // controls spin duration
+
+      clearInterval(rollingInterval);
+
+      rollingInterval = setInterval(() => {
+        currentAge = Math.floor(Math.random() * (maxAge + 1));
+        result.textContent = `If I were ${currentAge} years old...`;
+        rolls++;
+
+        if (rolls >= maxRolls) {
+          clearInterval(rollingInterval);
+          result.textContent = `If I were ${finalAge} years old...`;
+        }
+      }, 80); // speed of rolling
+    }
+
+    function resetText() {
+      clearInterval(rollingInterval);
+      result.textContent = "If I were ___ years old...";
+    }
+  </script>
+
+</body>
+</html>
